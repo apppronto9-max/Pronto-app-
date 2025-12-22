@@ -1,0 +1,31 @@
+O projeto PRONTÔ já está carregado neste Replit. Atualmente o backend está publicado e funcionando, exibindo a página da API com os endpoints, porém o frontend mobile não está rodando corretamente. Minha prioridade absoluta é fazer o app funcionar de ponta a ponta, sem retrabalho e com o menor uso possível de agent.
+
+Use o código existente como base. Antes de remover qualquer coisa, analise o projeto inteiro e identifique claramente o que pode ser reaproveitado no backend e no frontend. Não crie um novo projeto, não replique código desnecessariamente e não refatore o que já funciona.
+
+Faça os ajustes mínimos necessários para garantir que:
+	1.	o backend continue funcionando corretamente como API REST
+	2.	o frontend mobile (React Native com Expo) rode corretamente em modo desenvolvimento
+	3.	o app mobile consiga se comunicar com o backend publicado
+
+Explique apenas o essencial para que eu consiga rodar o app, sem textos longos.
+
+Garanta que o frontend mobile:
+	•	esteja separado do backend
+	•	rode com expo start
+	•	utilize corretamente a URL do backend publicado
+	•	funcione em iOS e Android com o mesmo código
+
+O backend deve continuar usando Node.js com Express, autenticação por email e senha com JWT, banco PostgreSQL ou SQLite, variáveis via .env e porta dinâmica. Nenhuma parte do projeto deve depender de funcionalidades exclusivas do Replit.
+
+O fluxo obrigatório que deve funcionar completamente é:
+registro e login, escolha de perfil (cliente ou prestador), cliente lista categorias, cliente lista prestadores, cliente cria pedido com valor, prestador aceita pedido, backend gera um código de conclusão, cliente confirma o código e o serviço é marcado como concluído.
+
+Remova apenas código antigo, duplicado ou que não contribua para esse fluxo. Mantenha tudo o que for útil. Crie algo novo somente se for indispensável para o funcionamento do fluxo.
+
+Ao final, entregue:
+	•	o projeto ajustado e funcional
+	•	confirmação clara de que o backend está acessível
+	•	confirmação clara de como rodar o frontend mobile localmente
+	•	confirmação de que o app funciona do início ao fim
+
+Não proponha novas funcionalidades, não mude o escopo e não gere documentação extensa. Apenas faça o app funcionar corretamente com backend e frontend integrados.

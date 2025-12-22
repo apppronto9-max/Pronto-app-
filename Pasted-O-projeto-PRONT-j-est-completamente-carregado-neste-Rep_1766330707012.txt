@@ -1,0 +1,17 @@
+O projeto PRONTÔ já está completamente carregado neste Replit. Use  o código para noa gerar retrabalho, ajustar e refaça o necessário existente como base para funcionar o app em todo seu fluxo. Antes de remover qualquer coisa, analise o código atual e identifique claramente o que pode ser aproveitado para o funcionamento real do app. Não crie um novo projeto e não replique código desnecessariamente.
+
+Minha prioridade absoluta é que o aplicativo funcione corretamente e que backend e frontend mobile fiquem organizados, limpos e preparados para serem retirados do Replit e rodarem em outro servidor e ambiente de build no futuro. Tudo organizado e descrito 
+
+Com base na análise do código existente, mantenha tudo o que for útil para o fluxo principal do app, ajuste apenas o mínimo necessário e remova versões antigas, códigos duplicados, MVPs paralelos, app web e qualquer arquivo, dependência ou funcionalidade que não contribua diretamente para o funcionamento real do aplicativo. Crie somente o que for estritamente necessário para que o fluxo funcione do início ao fim.
+
+O resultado final deve ser um único backend organizado e desacoplado do Replit e um único app mobile organizado, com um único código rodando em iOS e Android, pronto para build fora do Replit. Execute tudo em uma única passada, sem perguntas, sem refações e sem explicações longas, pois meu orçamento de agent é limitado.
+
+Use React Native com Expo no frontend mobile e Node.js com Express no backend, API REST, autenticação por email e senha com JWT, banco PostgreSQL ou SQLite, configurações via .env e porta dinâmica. Nenhuma parte do projeto pode depender do Replit.
+
+O fluxo obrigatório e imutável que deve funcionar do início ao fim é: registro e login, escolha de perfil (cliente ou prestador), cliente lista categorias, cliente lista prestadores, cliente cria pedido com valor, prestador aceita o pedido, backend gera um código de conclusão, cliente confirma o código e o serviço é marcado como concluído. Código fora da roda devem ser analisados para ver se fazer sentido, o app precisa ser utilitário 100%
+
+Organize o projeto apenas em pastas principais, backend e mobile. No frontend mobile, organize telas, serviços de API, navegação e componentes de forma clara, sem código morto ou duplicado, preparado para rodar em iOS e Android fora do Replit. No backend, organize controllers, rotas, modelos e middlewares de forma simples e portátil.
+
+Os únicos modelos de dados permitidos são User (client ou provider), ServiceCategory, ProviderProfile e ServiceRequest. Não crie outros modelos.
+
+O resultado final esperado é um app funcionando corretamente, backend e frontend mobile organizados, limpos, sem duplicações, sem dependência do Replit, rodando em iOS e Android e com o fluxo completo funcionando do login até a conclusão do serviço. Invente soluções somente se muito necessário para a conclusão do aplicativo funcional. Apenas analise, limpe, organize, ajuste o necessário e garanta que funcione.

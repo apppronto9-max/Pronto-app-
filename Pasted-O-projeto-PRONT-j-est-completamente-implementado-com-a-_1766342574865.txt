@@ -1,0 +1,71 @@
+O projeto PRONTÔ já está completamente implementado com a seguinte arquitetura e NÃO deve ser refeito nem alterado estruturalmente.
+
+Arquitetura existente (usar como está):
+	•	backend/ → API Express.js + PostgreSQL usando Drizzle ORM, totalmente independente e portável
+	•	mobile/ → App React Native + Expo para iOS e Android
+	•	server/ → wrapper apenas para execução no Replit
+
+Não criar app web, não servir frontend pelo backend e não mudar stack.
+
+Modelos de dados já existentes (não criar novos):
+	•	users (clientes e prestadores, com role)
+	•	service_categories
+	•	provider_profiles
+	•	service_requests
+
+Endpoints já existentes (usar exatamente estes):
+	•	POST /api/auth/register
+	•	POST /api/auth/login
+	•	GET /api/categories
+	•	GET /api/providers
+	•	GET /api/providers/me
+	•	POST /api/providers/me
+	•	GET /api/orders
+	•	POST /api/orders
+	•	PATCH /api/orders/:id/aceitar
+	•	PATCH /api/orders/:id/status
+	•	PATCH /api/orders/:id/confirmar
+	•	PATCH /api/orders/:id/pagamento
+
+Seu objetivo é validar, ajustar apenas o mínimo necessário e garantir que a interação entre usuários funcione completamente, sem adicionar funcionalidades novas.
+
+Fluxo obrigatório que deve funcionar de ponta a ponta:
+	1.	Usuário se cadastra escolhendo role (cliente ou prestador)
+	2.	Prestador cria ou edita seu perfil
+	3.	Cliente busca prestadores por categoria e cidade
+	4.	Cliente cria pedido para um prestador específico
+	5.	Prestador visualiza apenas pedidos vinculados a ele
+	6.	Prestador aceita pedido e o backend gera código de 4 dígitos
+	7.	Cliente confirma conclusão usando o código
+	8.	Pedido muda para status concluido
+
+Status permitidos (usar exatamente):
+	•	solicitado
+	•	aceito
+	•	em_andamento
+	•	concluido
+	•	cancelado
+
+Regras obrigatórias:
+	•	Cliente e prestador devem usar o mesmo banco de dados
+	•	Todo pedido deve conter client_id, provider_id e status
+	•	Listagens devem ser filtradas pelo usuário autenticado
+	•	Mudança de status deve refletir para ambos (refresh simples é suficiente)
+	•	Não é necessário tempo real, chat ou notificações
+
+Frontend:
+	•	Garantir que o app mobile consuma corretamente a API
+	•	Garantir que todas as telas do fluxo estejam conectadas
+	•	UX simples e funcional (sem foco em design)
+	•	App deve rodar corretamente com expo start
+
+Execute tudo em uma única passada, sem perguntas, sem explicações longas e sem refatorações grandes, pois o orçamento de agent é limitado.
+
+Ao final, confirme apenas:
+	•	que dois usuários diferentes conseguem interagir
+	•	que pedidos criados por um aparecem corretamente para o outro
+	•	que o fluxo funciona do login até a conclusão
+
+Não explique conceitos.
+Não proponha melhorias.
+Apenas garanta que tudo funcione corretamente de ponta a ponta.

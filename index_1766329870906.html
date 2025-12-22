@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>PRONTÔ - Serviços perto de você</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- SPLASH SCREEN -->
+    <section id="screen-splash" class="splash-screen">
+      <img src="logo-pronto.png" alt="PRONTÔ" class="splash-logo" />
+      <div class="splash-text">PRONTÔ</div>
+      <div class="splash-tagline">Conectando você ao profissional certo</div>
+    </section>
+
+    <!-- AUTENTICAÇÃO -->
+    <section id="screen-auth">
+      <h1>PRONTÔ</h1>
+      <p>Conectando você ao profissional certo.</p>
+
+      <div class="card">
+        <h2>Criar conta</h2>
+        <input id="reg-name" type="text" placeholder="Nome completo" />
+        <input id="reg-email" type="email" placeholder="E-mail" />
+        <input id="reg-phone" type="tel" placeholder="WhatsApp (somente números)" />
+        <input id="reg-password" type="password" placeholder="Senha" />
+        <select id="reg-role">
+          <option value="cliente">Sou cliente</option>
+          <option value="prestador">Sou prestador</option>
+        </select>
+        <button id="btn-register">Criar conta</button>
+      </div>
+
+      <div class="card">
+        <h2>Entrar</h2>
+        <input id="login-email" type="email" placeholder="E-mail" />
+        <input id="login-password" type="password" placeholder="Senha" />
+        <button id="btn-login">Entrar</button>
+      </div>
+
+      <p class="msg" id="auth-message"></p>
+    </section>
+
+    <!-- HOME CLIENTE (MARKETPLACE) -->
+    <section id="screen-client-home" class="hidden">
+      <header class="topbar">
+        <div>
+          <h2 class="topbar-title">PRONTÔ</h2>
+          <p class="topbar-subtitle">Encontre o profissional certo em minutos.</p>
+        </div>
+        <button class="header-btn" id="btn-logout-client">Sair</button>
+      </header>
+
+      <!-- Hero / destaque -->
+      <div class="hero card">
+        <div>
+          <h3>Serviços prontos, sem dor de cabeça.</h3>
+          <p>Peça pedreiro, diarista, eletricista e muito mais direto do seu celular.</p>
+        </div>
+      </div>
+
+      <!-- Categorias destaque tipo marketplace -->
+      <div class="card">
+        <h3>Categorias populares</h3>
+        <div class="chip-row" id="chip-categories">
+          <button class="chip" data-cat="Obra/Reforma">Obra / Reforma</button>
+          <button class="chip" data-cat="Faxina">Faxina</button>
+          <button class="chip" data-cat="Elétrica">Elétrica</button>
+          <button class="chip" data-cat="Hidráulica">Hidráulica</button>
+          <button class="chip" data-cat="Pintura">Pintura</button>
+          <button class="chip" data-cat="Outros">Outros</button>
+        </div>
+      </div>
+
+      <!-- Busca refinada -->
+      <div class="card">
+        <h3>Buscar profissionais</h3>
+        <label class="field-label" for="client-category">Tipo de serviço</label>
+        <select id="client-category">
+          <option value="">Selecione a categoria</option>
+          <option value="Obra/Reforma">Obra / Reforma</option>
+          <option value="Faxina">Faxina</option>
+          <option value="Elétrica">Elétrica</option>
+          <option value="Hidráulica">Hidráulica</option>
+          <option value="Pintura">Pintura</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label class="field-label" for="client-city">Cidade</label>
+        <input id="client-city" type="text" placeholder="Ex: Santa Maria" />
+
+        <button type="button" id="btn-client-use-location">
+          Usar minha localização atual
+        </button>
+
+        <label class="field-label" for="client-neighborhood">Bairro (opcional)</label>
+        <input id="client-neighborhood" type="text" placeholder="Ex: Centro" />
+
+        <button id="btn-client-search">Buscar profissionais</button>
+      </div>
+
+      <!-- Lista de prestadores -->
+      <div id="client-providers" class="card hidden">
+        <div class="card-header-row">
+          <h3>Profissionais encontrados</h3>
+          <button class="small-link" id="btn-client-orders">Meus pedidos</button>
+        </div>
+        <div id="providers-list"></div>
+      </div>
+
+      <p class="msg" id="client-message"></p>
+
+      <!-- Navegação inferior -->
+      <nav class="bottom-nav" id="bottom-nav-client">
+        <button class="bottom-nav-item bottom-nav-item-active" id="nav-client-home">Buscar</button>
+        <button class="bottom-nav-item" id="nav-client-orders">Pedidos</button>
+      </nav>
+    </section>
+
+    <!-- HOME PRESTADOR (CADASTRO + PAINEL) -->
+    <section id="screen-provider-home" class="hidden">
+      <header class="topbar">
+        <div>
+          <h2 class="topbar-title">PRONTÔ</h2>
+          <p class="topbar-subtitle">Seu painel de serviços.</p>
+        </div>
+        <button class="header-btn" id="btn-logout-provider">Sair</button>
+      </header>
+
+      <!-- Onboarding / status do perfil -->
+      <div class="card badge-row">
+        <div>
+          <h3>Seu cadastro profissional</h3>
+          <p class="small-text">
+            Complete seu perfil para começar a receber pedidos de serviço pelo PRONTÔ.
+          </p>
+        </div>
+        <span class="badge" id="provider-badge-status">Incompleto</span>
+      </div>
+
+      <!-- BLOCO 1: Dados do serviço -->
+      <div class="card">
+        <h3>1. Seus serviços</h3>
+
+        <label class="field-label" for="prov-category">O que você faz?</label>
+        <select id="prov-category">
+          <option value="">Selecione a categoria principal</option>
+          <option value="Obra/Reforma">Obra / Reforma</option>
+          <option value="Faxina">Faxina</option>
+          <option value="Elétrica">Elétrica</option>
+          <option value="Hidráulica">Hidráulica</option>
+          <option value="Pintura">Pintura</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label class="field-label" for="prov-bio">Descrição do seu trabalho</label>
+        <textarea id="prov-bio" placeholder="Ex: Faço reformas completas, alvenaria, pisos e acabamentos."></textarea>
+
+        <label class="field-label" for="prov-price">Faixa de preço</label>
+        <input id="prov-price" type="text" placeholder="Ex: Diária, por hora ou sob orçamento" />
+      </div>
+
+      <!-- BLOCO 2: Área de atendimento -->
+      <div class="card">
+        <h3>2. Onde você atende</h3>
+
+        <label class="field-label" for="prov-city">Cidade</label>
+        <input id="prov-city" type="text" placeholder="Ex: Santa Maria" />
+
+        <button type="button" id="btn-prov-use-location">
+          Usar localização atual como base
+        </button>
+
+        <label class="field-label" for="prov-neighborhood">Bairros principais</label>
+        <input id="prov-neighborhood" type="text" placeholder="Ex: Centro, Camobi..." />
+
+        <button id="btn-save-provider">Salvar cadastro</button>
+
+        <p class="small-text soft">
+          Você pode alterar seu cadastro a qualquer momento. Use dados reais para evitar problemas nos pedidos.
+        </p>
+      </div>
+
+      <!-- BLOCO 3: Pedidos recebidos -->
+      <div class="card">
+        <div class="card-header-row">
+          <h3>Pedidos recebidos</h3>
+          <button class="small-link" id="btn-provider-orders">Atualizar</button>
+        </div>
+        <div id="provider-orders-list"></div>
+      </div>
+
+      <p class="msg" id="provider-message"></p>
+
+      <!-- Navegação inferior -->
+      <nav class="bottom-nav" id="bottom-nav-provider">
+        <button class="bottom-nav-item bottom-nav-item-active" id="nav-provider-home">Perfil</button>
+        <button class="bottom-nav-item" id="nav-provider-orders">Pedidos</button>
+      </nav>
+    </section>
+
+    <!-- PEDIDOS CLIENTE -->
+    <section id="screen-client-orders" class="hidden">
+      <header>
+        <h2>Meus pedidos</h2>
+        <button class="header-btn" id="btn-back-client-home">Voltar</button>
+      </header>
+      <div class="card">
+        <div id="client-orders-list"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

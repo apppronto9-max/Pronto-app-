@@ -1,84 +1,85 @@
-# PRONTÔ Backend
+# PRONTÔ Mobile
 
-Backend API para o aplicativo PRONTÔ - marketplace de servicos.
+Aplicativo mobile React Native/Expo para o marketplace de servicos PRONTÔ.
 
 ## Requisitos
 
 - Node.js 18+
-- PostgreSQL
+- Expo CLI
+- iOS Simulator (Mac) ou Android Emulator
 
 ## Instalacao
 
 ```bash
-cd backend
+cd mobile
 npm install
 ```
 
 ## Configuracao
 
-Copie o arquivo `.env.example` para `.env` e configure as variaveis:
+A URL da API ja esta configurada em `app.json`:
 
-```bash
-cp .env.example .env
-```
-
-Edite o arquivo `.env`:
-
-```
-DATABASE_URL=postgresql://usuario:senha@localhost:5432/pronto
-JWT_SECRET=sua_chave_secreta_aqui
-PORT=5000
-```
-
-## Banco de dados
-
-Para criar/atualizar as tabelas:
-
-```bash
-npm run db:push
+```json
+{
+  "expo": {
+    "extra": {
+      "apiUrl": "https://workspace.apppronto9.repl.co"
+    }
+  }
+}
 ```
 
 ## Executando
 
-Desenvolvimento:
 ```bash
-npm run dev
-```
-
-Producao:
-```bash
-npm run build
 npm start
 ```
 
-## Endpoints
+Escaneie o QR code com o app Expo Go (Android) ou Camera (iOS).
 
-### Autenticacao
-- `POST /api/auth/register` - Criar conta
-- `POST /api/auth/login` - Login
+Para rodar no simulador:
+```bash
+npm run ios
+npm run android
+```
 
-### Categorias
-- `GET /api/categories` - Listar categorias
+## Build para producao
 
-### Prestadores
-- `GET /api/providers?category=...&city=...` - Buscar prestadores
-- `GET /api/providers/me` - Meu perfil (prestador)
-- `POST /api/providers/me` - Salvar perfil (prestador)
+```bash
+# iOS
+eas build --platform ios
 
-### Pedidos
-- `GET /api/orders` - Listar meus pedidos
-- `POST /api/orders` - Criar pedido (cliente)
-- `PATCH /api/orders/:id/aceitar` - Aceitar pedido (prestador)
-- `PATCH /api/orders/:id/status` - Atualizar status (prestador)
-- `PATCH /api/orders/:id/confirmar` - Confirmar conclusao (cliente)
-- `PATCH /api/orders/:id/pagamento` - Atualizar pagamento (prestador)
+# Android
+eas build --platform android
+```
+
+## Estrutura
+
+```
+mobile/
+├── App.js                 # Entrada do app
+├── app.json              # Configuracao Expo
+├── src/
+│   ├── components/       # Componentes reutilizaveis
+│   ├── context/          # Contextos React (Auth)
+│   ├── navigation/       # Navegacao
+│   ├── screens/          # Telas
+│   ├── services/         # Servicos de API
+│   └── theme/            # Cores e estilos
+```
 
 ## Fluxo do app
 
-1. Cliente/Prestador se cadastra
-2. Cliente busca prestadores por categoria e cidade
-3. Cliente cria pedido
-4. Prestador aceita pedido (codigo de conclusao e gerado)
-5. Prestador realiza o servico e informa o codigo ao cliente
-6. Cliente confirma conclusao com o codigo
-7. Servico marcado como concluido
+### Cliente
+1. Login/Cadastro como "Cliente"
+2. Buscar prestadores por categoria e cidade
+3. Solicitar servico
+4. Acompanhar pedidos
+5. Confirmar conclusao com codigo
+
+### Prestador
+1. Login/Cadastro como "Prestador"
+2. Configurar perfil (categoria, cidade, preco)
+3. Receber pedidos
+4. Aceitar pedidos
+5. Informar codigo de conclusao ao cliente
